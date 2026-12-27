@@ -14,10 +14,25 @@ $dictionary=array(
 'GPSTRACK_MAPTYPE_SATELLITE'=>'Satellite',
 'GPSTRACK_MAPTYPE_HYBRID'=>'Hybrid',
 'GPSTRACK_MAX_ACCURACY'=>'Maximum accuracy:',
-'GPSTRACK_MAX_ACCURACY_DESC'=>'If the accuracy exceeds limit GPS value will not be saved. The default is 0 (disabled).'
+'GPSTRACK_MAX_ACCURACY_DESC'=>'If the accuracy exceeds limit GPS value will not be saved. The default is 0 (disabled).',
 /* end module names */
 
 
+'GPSTRACK_ACTION_HINT'=>'You can use %USER% or %LOCATION% in the message.',
+'GPSTRACK_ADDRESS_PLACEHOLDER'=>'Address...',
+'GPSTRACK_DATE_FROM_PLACEHOLDER'=>'date from...',
+'GPSTRACK_DATE_TO_PLACEHOLDER'=>'date to...',
+'GPSTRACK_RESOLVE_ADDRESS'=>'Resolve address',
+'GPSTRACK_NO_LIMIT'=>'0 = no limit',
+'GPSTRACK_AUTO_OPTIMIZE'=>'Daily log optimization:',
+'GPSTRACK_AUTO_OPTIMIZE_HINT'=>'Runs at 3 a.m. when turned on',
+'GPSTRACK_OPTIMIZE_DISTANCE'=>'Distance for optimization:',
+'GPSTRACK_OPTIMIZE_DISTANCE_HINT'=>'Works for points not associated with specific location',
+'GPSTRACK_KMH'=>'Km/h',
+'GPSTRACK_TESTING'=>'Testing',
+'GPSTRACK_MY_POSITION'=>'My Position',
+'GPSTRACK_POSITION_ERROR'=>'Error getting position',
+'GPSTRACK_GEOLOCATION_UNSUPPORTED'=>'Geolocation is not supported',
 );
 
 foreach ($dictionary as $k=>$v) {

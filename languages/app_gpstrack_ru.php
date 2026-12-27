@@ -14,10 +14,25 @@ $dictionary=array(
 'GPSTRACK_MAPTYPE_SATELLITE'=>'Спутник',
 'GPSTRACK_MAPTYPE_HYBRID'=>'Гибрид',
 'GPSTRACK_MAX_ACCURACY'=>'Максимальное значение точности:',
-'GPSTRACK_MAX_ACCURACY_DESC'=>'Если точность превышает указанную - значение не будет сохранено. Значение по-умолчанию: 0 (функция отключена).'
+'GPSTRACK_MAX_ACCURACY_DESC'=>'Если точность превышает указанную - значение не будет сохранено. Значение по-умолчанию: 0 (функция отключена).',
 /* end module names */
 
 
+'GPSTRACK_ACTION_HINT'=>'В сообщении можно использовать %USER% или %LOCATION%.',
+'GPSTRACK_ADDRESS_PLACEHOLDER'=>'Адрес...',
+'GPSTRACK_DATE_FROM_PLACEHOLDER'=>'дата с...',
+'GPSTRACK_DATE_TO_PLACEHOLDER'=>'дата по...',
+'GPSTRACK_RESOLVE_ADDRESS'=>'Определить адрес',
+'GPSTRACK_NO_LIMIT'=>'0 = без ограничений',
+'GPSTRACK_AUTO_OPTIMIZE'=>'Ежедневная оптимизация журнала:',
+'GPSTRACK_AUTO_OPTIMIZE_HINT'=>'Запускается в 3 часа ночи, если включено',
+'GPSTRACK_OPTIMIZE_DISTANCE'=>'Расстояние для оптимизации:',
+'GPSTRACK_OPTIMIZE_DISTANCE_HINT'=>'Работает для точек, не привязанных к конкретной локации',
+'GPSTRACK_KMH'=>'км/ч',
+'GPSTRACK_TESTING'=>'Проверка',
+'GPSTRACK_MY_POSITION'=>'Моё местоположение',
+'GPSTRACK_POSITION_ERROR'=>'Ошибка получения местоположения',
+'GPSTRACK_GEOLOCATION_UNSUPPORTED'=>'Геолокация не поддерживается',
 );
 
 foreach ($dictionary as $k=>$v) {

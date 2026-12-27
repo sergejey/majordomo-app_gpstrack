@@ -51,24 +51,24 @@
                 <label class="control-label"> <#LANG_KEEP_HISTORY_DAYS#>: </label>
                 <div class="col-lg-6">
                     <input type="text" name="keep_history" class="form-control" value="[#KEEP_HISTORY#]">
-                    <div class="help-block">0 = no limit</div>
+                    <div class="help-block"><#LANG_GPSTRACK_NO_LIMIT#></div>
                 </div>
             </div>
 
             <div class="form-group">
-                <label class="control-label"> Daily log optimization: </label>
+                <label class="control-label"> <#LANG_GPSTRACK_AUTO_OPTIMIZE#> </label>
                 <div class="col-lg-6">
                     <input type="radio" name="auto_optimize" value="1"[#if AUTO_OPTIMIZE="1"#] checked[#endif#]> <#LANG_YES#>
                     <input type="radio" name="auto_optimize" value="0"[#if AUTO_OPTIMIZE!="1"#] checked[#endif#]> <#LANG_NO#>
-                    <div class="help-block">Runs at 3 a.m. when turned on</div>
+                    <div class="help-block"><#LANG_GPSTRACK_AUTO_OPTIMIZE_HINT#></div>
                 </div>
             </div>
 
             <div class="form-group">
-                <label class="control-label"> Distance for optimization: </label>
+                <label class="control-label"> <#LANG_GPSTRACK_OPTIMIZE_DISTANCE#> </label>
                 <div class="col-lg-6">
                     <input type="text" name="optimize_distance" class="form-control" value="[#OPTIMIZE_DISTANCE#]">
-                    <div class="help-block">Works for points not associated with specific location</div>
+                    <div class="help-block"><#LANG_GPSTRACK_OPTIMIZE_DISTANCE_HINT#></div>
                 </div>
             </div>
 
