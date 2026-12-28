@@ -40,7 +40,7 @@ function updateRoute(device_id, color) {
                     map.geoObjects.add(route.getPaths());
                 },
                 function (error) {
-                    console.log('Возникла ошибка: ' + error.message);
+                    console.log('<#LANG_GPSTRACK_JS_ERROR#>: ' + error.message);
                 }
             );
         }

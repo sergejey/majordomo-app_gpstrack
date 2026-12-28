@@ -28,6 +28,48 @@ class app_gpstrack extends module
     }
 
     /**
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang === 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang !== '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $this->loadLanguage();
+        $name = 'LANG_' . $key;
+        $text = defined($name) ? constant($name) : $default;
+
+        return $text;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -481,7 +523,7 @@ class app_gpstrack extends module
         $before = (int)$tmp['TOTAL'];
 
         $records = SQLSelect("SELECT gpslog.ID, gpslog.DEVICEID, gpslog.LAT, gpslog.LON, gpslog.LOCATION_ID, gpsdevices.ID AS GPS_DEVICE_ID FROM gpslog LEFT JOIN gpsdevices ON gpslog.DEVICE_ID=gpsdevices.ID ORDER BY gpslog.DEVICEID, gpslog.ADDED DESC");
-        DebMes("Staring GPS data optimizing (total: $before)", 'gps');
+        DebMes(sprintf($this->t('GPSTRACK_LOG_OPTIMIZE_START', 'Starting GPS data optimizing (total: %s)'), $before), 'gps');
         $total = count($records);
         for ($i = 1; $i < $total - 1; $i++) {
 
@@ -539,7 +581,7 @@ class app_gpstrack extends module
         $tmp = SQLSelectOne("SELECT COUNT(*) as TOTAL FROM gpslog");
         $after = (int)$tmp['TOTAL'];
 
-        DebMes("Finished GPS data optimizing (total: $after)", 'gps');
+        DebMes(sprintf($this->t('GPSTRACK_LOG_OPTIMIZE_FINISHED', 'Finished GPS data optimizing (total: %s)'), $after), 'gps');
     }
 
     function updateLogAddress($id, $update_nearest_logs = 0)
