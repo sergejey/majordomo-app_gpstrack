@@ -29,7 +29,16 @@ $dictionary=array(
 'GPSTRACK_MY_POSITION'=>'Моє місцезнаходження',
 'GPSTRACK_POSITION_ERROR'=>'Помилка отримання місцеположення',
 'GPSTRACK_GEOLOCATION_UNSUPPORTED'=>'Геолокація не підтримується',
+	'GPSTRACK_LOG_OPTIMIZE_START' => 'Запуск оптимізації GPS-даних (усього: %s)',
+	'GPSTRACK_LOG_OPTIMIZE_FINISHED' => 'Оптимізацію GPS-даних завершено (усього: %s)',
+	'GPSTRACK_LOG_ACCURACY_SKIP' => 'Точність GPS %s > %s, вихід!',
+	'GPSTRACK_LOG_ERROR_ACTION_CODE' => 'Помилка в коді GPS-дії: %s',
+	'GPSTRACK_LOG_ERROR_EXCEPTION' => 'Помилка: виняток %s, %s.',
+	'GPSTRACK_NEW_DEVICE' => 'Новий GPS-пристрій',
+	'GPSTRACK_JS_ERROR' => 'Виникла помилка',
 /* end module names */
+
+
 
 );
 

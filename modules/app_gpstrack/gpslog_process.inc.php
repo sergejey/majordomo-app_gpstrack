@@ -27,7 +27,7 @@ if ($deviceid) {
     if (!$device['ID']) {
         $device = array();
         $device['DEVICEID'] = $deviceid;
-        $device['TITLE'] = 'New GPS Device';
+        $device['TITLE'] = $this->t('GPSTRACK_NEW_DEVICE', 'New GPS Device');
         $device['TOKEN'] = gr('token');
         $device['ID'] = SQLInsert('gpsdevices', $device);
 
@@ -62,7 +62,7 @@ $rec['DEVICEID'] = gr('deviceid');
 $rec['ACCURACY'] = gr('accuracy', 'int');
 
 if (($max_accuracy != 0) && ($rec['ACCURACY'] > $max_accuracy)) {
-    DebMes("GPS Accuracy {$rec['ACCURACY']} > {$max_accuracy} exiting!", 'gps');
+    DebMes(sprintf($this->t('GPSTRACK_LOG_ACCURACY_SKIP', 'GPS accuracy %s > %s, exiting!'), $rec['ACCURACY'], $max_accuracy), 'gps');
     return false;
 }
 
@@ -216,11 +216,11 @@ for ($i = 0; $i < $total; $i++) {
                         $code = $gpsaction['CODE'];
                         $success = eval($code);
                         if ($success === false) {
-                            DebMes("Error in GPS action code: " . $code);
+                            DebMes(sprintf($this->t('GPSTRACK_LOG_ERROR_ACTION_CODE', 'Error in GPS action code: %s'), $code));
                             registerError('gps_action', "Code execution error: " . $code);
                         }
                     } catch (Exception $e) {
-                        DebMes('Error: exception ' . get_class($e) . ', ' . $e->getMessage() . '.');
+                        DebMes(sprintf($this->t('GPSTRACK_LOG_ERROR_EXCEPTION', 'Error: exception %s, %s.'), get_class($e), $e->getMessage()));
                         registerError('gps_action', get_class($e) . ', ' . $e->getMessage());
                     }
                 }
@@ -273,9 +273,9 @@ for ($i = 0; $i < $total; $i++) {
                         $success = eval($code);
 
                         if ($success === false)
-                            DebMes("Error in GPS action code: " . $code);
+                            DebMes(sprintf($this->t('GPSTRACK_LOG_ERROR_ACTION_CODE', 'Error in GPS action code: %s'), $code));
                     } catch (Exception $e) {
-                        DebMes('Error: exception ' . get_class($e) . ', ' . $e->getMessage() . '.');
+                        DebMes(sprintf($this->t('GPSTRACK_LOG_ERROR_EXCEPTION', 'Error: exception %s, %s.'), get_class($e), $e->getMessage()));
                     }
                 }
             }

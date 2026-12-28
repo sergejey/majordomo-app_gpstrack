@@ -15,6 +15,13 @@ $dictionary=array(
 'GPSTRACK_MAPTYPE_HYBRID'=>'Гибрид',
 'GPSTRACK_MAX_ACCURACY'=>'Максимальное значение точности:',
 'GPSTRACK_MAX_ACCURACY_DESC'=>'Если точность превышает указанную - значение не будет сохранено. Значение по-умолчанию: 0 (функция отключена).',
+	'GPSTRACK_LOG_OPTIMIZE_START' => 'Запуск оптимизации GPS-данных (всего: %s)',
+	'GPSTRACK_LOG_OPTIMIZE_FINISHED' => 'Оптимизация GPS-данных завершена (всего: %s)',
+	'GPSTRACK_LOG_ACCURACY_SKIP' => 'Точность GPS %s > %s, выход!',
+	'GPSTRACK_LOG_ERROR_ACTION_CODE' => 'Ошибка в коде GPS-действия: %s',
+	'GPSTRACK_LOG_ERROR_EXCEPTION' => 'Ошибка: исключение %s, %s.',
+	'GPSTRACK_NEW_DEVICE' => 'Новое GPS-устройство',
+	'GPSTRACK_JS_ERROR' => 'Возникла ошибка',
 /* end module names */
 
 
@@ -33,6 +40,8 @@ $dictionary=array(
 'GPSTRACK_MY_POSITION'=>'Моё местоположение',
 'GPSTRACK_POSITION_ERROR'=>'Ошибка получения местоположения',
 'GPSTRACK_GEOLOCATION_UNSUPPORTED'=>'Геолокация не поддерживается',
+
+
 );
 
 foreach ($dictionary as $k=>$v) {
